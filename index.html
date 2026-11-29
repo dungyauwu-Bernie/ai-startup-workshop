@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="誰說開店很困難?_創業可行性評估：輔仁大學餐旅系學生線上工作台">
+<title>誰說開店很困難?_創業可行性評估｜學生工作台</title>
+<style>
+:root{
+  --ink:#2D1E17;--mute:#6B5545;--line:#E5DED8;--bg:#F7F4F1;--card:#FFFFFF;
+  --tomato:#E8553D;--teal:#1F9D8B;--mustard:#F2A93B;--slate:#3D5A80;
+  --tTomato:#FDE9E4;--tTeal:#DDF2EE;--tMustard:#FFF3DC;--tSlate:#E4EAF2;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--slate)}
+.top{background:var(--ink);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:20}
+.top-in{max-width:1080px;margin:0 auto}
+.top h1{margin:0;font-size:19px;line-height:1.3}
+.top .sub{font-size:12.5px;color:#E3D6CC;margin-top:2px}
+.saved{font-size:12px;color:#BFE8DF;white-space:nowrap}
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:0 0 auto;border:0;border-radius:18px;padding:6px 12px;background:#4A3A31;color:#F3EAE4;font-size:13.5px;cursor:pointer;min-height:34px}
+.steps button.on{background:var(--mustard);color:var(--ink);font-weight:700}
+.steps button.done:not(.on)::after{content:" ✓";color:#8FE0CF}
+main{max-width:1080px;margin:18px auto 110px;padding:0 16px}
+.warn-inapp{display:none;background:var(--tTomato);border:1px solid #F3B9AA;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14.5px}
+.step{display:none}
+.step.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.tag{display:inline-block;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;background:var(--tSlate);color:var(--slate)}
+.tag.r{background:var(--tTomato);color:#B23A25}
+.tag.t{background:var(--tTeal);color:#167567}
+.tag.m{background:var(--tMustard);color:#8A5A00}
+h2{font-size:22px;margin:6px 0 4px;line-height:1.35}
+h3{font-size:17px;margin:20px 0 6px}
+.todo{background:var(--tMustard);border-radius:12px;padding:10px 14px;margin:12px 0 6px;font-size:14.5px}
+.todo b{display:block;margin-bottom:2px}
+.todo ol{margin:0;padding-left:20px}
+label.f{display:block;font-weight:700;margin:16px 0 4px;font-size:15px}
+label.f .req{color:var(--tomato);font-weight:700;margin-left:2px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 6px;line-height:1.5}
+input[type=text],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1px solid #CFC4BB;border-radius:10px;background:#fff;font-size:16px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid #F2A93B55;border-color:var(--mustard)}
+.count{font-size:12px;color:var(--mute);text-align:right;margin-top:2px}
+.count.full{color:var(--tomato);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+.numrow{display:flex;gap:8px;align-items:center}
+.numrow input{flex:1}
+.numrow select{flex:0 0 124px;font-size:16px;padding:8px;min-height:46px}
+.unit{font-size:14px;color:var(--mute);white-space:nowrap}
+.demo{margin-top:14px;border:1px dashed #CDBFB4;border-radius:12px;background:#FCFAF8}
+.demo summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--slate);font-size:14.5px}
+.demo .in{padding:0 14px 12px;font-size:14px}
+.demo .in p{margin:6px 0}
+.comp{border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin:10px 0;background:#FCFAF8}
+.comp h4{margin:10px 0 0;font-size:15px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.preset{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:left;cursor:pointer;min-height:44px}
+.preset b{display:block;font-size:14.5px}
+.preset span{font-size:12.5px;color:var(--mute)}
+.preset.on{border-color:var(--teal);background:var(--tTeal)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;min-height:46px;font-size:15.5px}
+.btn.alt{background:var(--tSlate);color:var(--slate)}
+.btn.warn{background:var(--tTomato);color:#B23A25}
+.btn.big{background:var(--tomato);font-size:17px;padding:14px 22px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.metric{background:var(--tTeal);border-radius:12px;padding:10px 12px}
+.metric .k{font-size:12.5px;color:var(--mute);display:block}
+.metric .v{font-size:20px;font-weight:800;display:block;line-height:1.3;word-break:break-all}
+.metric .x{font-size:11.5px;color:var(--mute);display:block}
+.metric.neg{background:var(--tTomato)}
+.metric.neg .v{color:#B23A25}
+.metric.hl{background:var(--tMustard)}
+.formula{font-size:13px;color:var(--mute);background:#FAF7F4;border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.6}
+.note{background:var(--tSlate);border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.alert{background:var(--tTomato);border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0;color:#7A2414}
+.check{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14.5px}
+.check li::before{content:"○ ";color:var(--tomato);font-weight:700}
+.check li.ok::before{content:"✓ ";color:var(--teal)}
+.check li a{cursor:pointer;text-decoration:underline}
+.inline-check{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.inline-check input{width:20px;height:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:15;backdrop-filter:blur(6px)}
+.nav-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.nav .pos{font-size:13px;color:var(--mute);text-align:center;flex:1}
+.nav .btn{min-width:108px}
+.steps-tron ol{padding-left:20px;margin:6px 0}
+.steps-tron li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14.5px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+/* ---------- 報告 ---------- */
+#reportWrap{display:none;background:#8C7F77;min-height:100vh;padding:0 0 40px}
+#reportWrap.on{display:block}
+.rbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.rbar .msg{width:100%;text-align:center;font-size:13px;color:#F3D9C9}
+.rbar .msg.bad{color:#FFB4A3;font-weight:700}
+.sheet-holder{overflow-x:auto;padding:16px 8px}
+.page{width:210mm;height:297mm;padding:12mm 13mm 20mm;margin:0 auto 16px;background:#fff;color:#1c1410;font-size:9.8pt;line-height:1.5;position:relative;box-shadow:0 2px 12px #0004;overflow:hidden}
+.page .inner{height:100%;position:relative}
+.page.over{outline:4px solid #E8553D}
+.page .pfoot{position:absolute;left:13mm;right:13mm;bottom:8mm;font-size:7.8pt;color:#7a6a60;display:flex;justify-content:space-between}
+.page h1{font-size:17pt;margin:0 0 1mm;line-height:1.3}
+.page .rsub{font-size:9pt;color:#6b5545;margin-bottom:3mm}
+.page h2{font-size:12.2pt;margin:3.2mm 0 1.4mm;padding:1mm 2.5mm;background:#F3EEEA;border-radius:2mm;line-height:1.35}
+.page h3{font-size:10.2pt;margin:2.2mm 0 .8mm}
+.page p{margin:.6mm 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.page table{width:100%;border-collapse:collapse;margin:1mm 0 1.5mm;table-layout:fixed}
+.page th,.page td{border:.25mm solid #CDBFB4;padding:1mm 1.6mm;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;font-size:9.2pt;line-height:1.42}
+.page th{background:#F3EEEA;font-weight:700}
+.page td.n,.page th.n{text-align:right;white-space:nowrap}
+.page tr.tot td,.page tr.tot th{background:#FFF3DC;font-weight:700}
+.page .meta td:first-child,.page .kv td:first-child{width:27mm;background:#FAF7F4;font-weight:700}
+.page .src{font-size:8pt;color:#6b5545}
+.page .small{font-size:8.3pt;color:#5a4a40;line-height:1.45}
+.page .badge{display:inline-block;border:.25mm solid #CDBFB4;border-radius:1.5mm;padding:0 1.4mm;font-size:7.8pt;color:#6b5545;margin-left:1mm}
+.page .verdict{border:.5mm solid #2D1E17;border-radius:2mm;padding:2mm 3mm;margin:1.5mm 0}
+.page .verdict b{font-size:11.5pt}
+.page .empty{color:#B23A25}
+@media (max-width:760px){
+  .top{position:static}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .presets{grid-template-columns:1fr 1fr}
+  .results{grid-template-columns:1fr 1fr}
+  .check{grid-template-columns:1fr}
+  .card{padding:16px 14px}
+  h2{font-size:20px}
+  .nav .btn{min-width:84px;padding:10px 12px}
+  .numrow select{flex-basis:116px}
+}
+@media (max-width:380px){.presets{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:10mm 13mm 12mm}
+  html,body{background:#fff}
+  .top,main,.nav,.rbar,.toast{display:none!important}
+  #reportWrap{display:block!important;background:#fff;padding:0}
+  .sheet-holder{padding:0;overflow:visible;zoom:1!important}
+  .page{width:auto;height:auto;padding:0;margin:0;box-shadow:none;overflow:visible;break-after:page;page-break-after:always;outline:none!important}
+  .page .inner{height:auto}
+  .page .pfoot{position:static;margin-top:3mm}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.mtx{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px}
+.mtx th,.mtx td{border:1px solid var(--line);padding:6px;text-align:center}
+.mtx th{background:#F3EEEA;font-size:13px}
+.mtx td:first-child{text-align:left;font-weight:700;min-width:120px}
+.mtx select{min-height:40px;padding:4px 6px;font-size:16px;width:64px}
+.mtx .tot{font-weight:800;font-size:17px}
+.mtx-wrap{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chips label{display:flex;align-items:center;gap:6px;border:1px solid #CFC4BB;border-radius:20px;padding:6px 12px;background:#fff;font-size:14.5px;cursor:pointer;min-height:40px}
+.chips input{width:18px;height:18px}
+.chips label.on{background:var(--tTeal);border-color:var(--teal)}
+.facet{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:6px 0}
+.facet b{background:var(--tMustard);border-radius:8px;text-align:center;padding:10px 0;font-size:15px}
+.facet .count{grid-column:2}
+.dd{display:inline-block;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;color:#fff}
+.dd.dis{background:var(--tomato)}.dd.def{background:var(--mustard);color:var(--ink)}.dd.dev{background:var(--teal)}.dd.del{background:var(--slate)}.dd.fb{background:var(--ink)}
+.page .mt th,.page .mt td{text-align:center}
+.page .mt td:nth-child(2){text-align:left}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="top-in">
+  <div class="top-row">
+    <div><h1>誰說開店很困難?_創業可行性評估</h1><div class="sub">學生工作台｜雙鑽石設計思考 × 經濟學｜資料只存在這台裝置</div></div>
+    <div class="saved" id="saved">尚未儲存</div>
+  </div>
+  <nav class="steps" id="stepNav" aria-label="步驟"></nav>
+</div></header>
+
+<main>
+<div class="warn-inapp" id="inapp">你正在 LINE／Facebook／Instagram 內建瀏覽器中，可能無法列印或下載 PDF。請點右上角「⋯」選「用預設瀏覽器開啟」（Safari 或 Chrome）。</div>
+
+<!-- 0 開始 -->
+<section class="step" data-step="0">
+<div class="card">
+  <div class="head"><span class="tag">開始</span><span class="tag m">報告封面</span></div>
+  <h2>先分好角色，再開始創業挑戰</h2>
+  <div class="todo"><b>這一頁要完成（約 3 分鐘）</b><ol><li>填組別</li><li>寫下 10 位組員與角色</li></ol></div>
+  <div class="grid2">
+    <div><label class="f" for="team">組別名稱<span class="req">*</span></label><input type="text" id="team" data-k="team" maxlength="20" placeholder="例：第 1 組｜早八特攻隊"></div>
+    <div><label class="f" for="brand">店名（可之後再取）</label><input type="text" id="brand" data-k="brand" maxlength="20" placeholder="例：早八快取咖啡站"></div>
+  </div>
+  <label class="f" for="members">組員姓名與角色<span class="req">*</span></label>
+  <p class="hint">建議角色：組長 1、記錄 1、市場偵探 3、財務師 3、AI 查核員 1、提案手 1。</p>
+  <textarea id="members" data-k="members" maxlength="150" placeholder="例：陳小明（組長）、李小華（記錄）、陳ＯＯ（市場偵探）……"></textarea>
+  <div class="note"><b>今天的路線（雙鑽石）</b><br>
+    <span class="dd dis">Discover 探索｜發散</span> 步驟 1：抱怨大會、問題面向、餐飲產業分析<br>
+    <span class="dd def">Define 定義｜收斂</span> 步驟 2–3：問題定義、選定餐點與商圈、經濟學分析框架<br>
+    <span class="dd dev">Develop 發展｜發散</span> 步驟 4：提出三種創業方案、決策矩陣、創新經營方式<br>
+    <span class="dd del">Deliver 交付｜收斂</span> 步驟 5–7：可行性評估（投資、營收成本、損平、回收期、ROI）<br>
+    <span class="dd fb">回饋與反思</span> 步驟 8：業師回饋、修正與反思、交件</div>
+  <div class="note"><b>使用說明</b><br>① 一組用一台「主裝置」輸入，其他人用自己的手機查資料。② 每一欄都會自動儲存在這台裝置。③ 換裝置或怕資料不見：到最後一步「下載備份」。④ 網站不會自動把資料傳給老師，最後要產生 PDF，由組長上傳 TronClass。</div>
+</div>
+</section>
+
+<!-- 1 Discover -->
+<section class="step" data-step="1">
+<div class="card">
+  <div class="head"><span class="dd dis">Discover 探索｜發散</span><span class="tag m">課程主題 1：餐飲產業分析</span></div>
+  <h2>步驟 1｜抱怨大會、問題面向與產業趨勢</h2>
+  <div class="todo"><b>這一頁要完成（約 20 分鐘）</b><ol><li>寫下全組投票選出的痛點</li><li>把抱怨分到問題面向（至少 3 個）</li><li>市場偵探查產業趨勢並附來源</li></ol></div>
+  <label class="f" for="pain">顧客痛點（抱怨大會投票結果）<span class="req">*</span></label>
+  <p class="hint">要具體：什麼時候、在哪裡、發生什麼事。</p>
+  <textarea id="pain" data-k="pain" maxlength="120" placeholder="例：早八前在早餐店排隊 10 分鐘以上，不知道餐點何時做好，常差點遲到。"></textarea>
+  <label class="f">問題面向：同一個問題，從不同角度看（至少填 3 個）<span class="req">*</span></label>
+  <div id="facets"></div>
+  <label class="f" for="persona">主要顧客是誰？</label>
+  <input type="text" id="persona" data-k="persona" maxlength="60" placeholder="例：趕早八、住校外、早餐預算 80–100 元的大學生">
+  <label class="f" for="trend">餐飲產業趨勢（請附來源；查不到寫「待查」）<span class="req">*</span></label>
+  <p class="hint">可查：外帶外送與手機預點、平價餐飲競爭、健康飲食、人力與原物料成本。</p>
+  <textarea id="trend" data-k="trend" maxlength="110" placeholder="例：外帶與手機預點普及，平價咖啡競爭激烈（來源：……）"></textarea>
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo1"></div></details>
+</div>
+</section>
+
+<!-- 2 Define -->
+<section class="step" data-step="2">
+<div class="card">
+  <div class="head"><span class="dd def">Define 定義｜收斂</span><span class="tag m">課程主題 2：經濟學分析框架</span></div>
+  <h2>步驟 2｜問題定義，選定餐點與商圈</h2>
+  <div class="todo"><b>這一頁要完成（約 10 分鐘）</b><ol><li>寫一句問題定義（POV）</li><li>選定一項欲創業的餐點（主力產品）</li><li>選定商圈，描述特性與顧客需求（市場鏡頭）</li></ol></div>
+  <label class="f" for="pov">問題定義（POV）：【誰】需要【什麼】，因為【洞察】<span class="req">*</span></label>
+  <p class="hint">「需要」寫需求，不要寫解法。✕「學生需要一家咖啡攤」</p>
+  <textarea id="pov" data-k="pov" maxlength="120" placeholder="例：趕早八的大學生需要在 3 分鐘內拿到一杯好喝的熱咖啡，因為他們最怕排隊遲到，又不想每天只喝超商咖啡。"></textarea>
+  <div class="grid2">
+    <div><label class="f" for="product">欲創業的餐點＝主力產品（限一項）<span class="req">*</span></label><input type="text" id="product" data-k="product" maxlength="30" placeholder="例：早八拿鐵（大杯）"></div>
+    <div><label class="f" for="location">選定的商圈<span class="req">*</span></label><input type="text" id="location" data-k="location" maxlength="40" placeholder="例：輔大周邊：捷運輔大站往校門動線"></div>
+  </div>
+  <label class="f" for="areaFeature">商圈特性：人流何時、在哪裡？<span class="req">*</span></label>
+  <p class="hint">最好實地觀察 15 分鐘人數；沒觀察就寫「推估」。</p>
+  <textarea id="areaFeature" data-k="areaFeature" maxlength="110" placeholder="例：平日 7:30–9:00 學生步行通過最集中；寒暑假人流明顯下降。"></textarea>
+  <label class="f" for="customer">顧客需求：誰會買？為什麼？願意付多少？<span class="req">*</span></label>
+  <input type="text" id="customer" data-k="customer" maxlength="60" placeholder="例：趕早八的學生與教職員，重視速度，價格約 60–90 元">
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo2"></div></details>
+</div>
+</section>
+
+<!-- 3 Define 經濟學分析框架 -->
+<section class="step" data-step="3">
+<div class="card">
+  <div class="head"><span class="dd def">Define 定義｜收斂</span><span class="tag m">報告 ① 產業與市場　② 產品訂價</span></div>
+  <h2>步驟 3｜經濟學分析框架：競爭、訂價與單位成本、科技導入</h2>
+  <div class="todo"><b>這一頁要完成（約 20 分鐘，市場隊與財務隊同時做）</b><ol><li>市場偵探：比較 3 家競爭店家（至少 2 家）＋市場機會</li><li>財務師：訂售價、確認變動成本率、寫訂價理由</li><li>討論是否導入科技（選填）</li></ol></div>
+  <h3>競爭分析：主力產品、售價、特色</h3>
+  <p class="hint">競品就是顧客的「替代品」。用 Google 地圖、官網菜單或實地查；價格查不到寫「待查」，不能用 AI 猜。</p>
+  <div id="comps"></div>
+  <label class="f" for="opportunity">市場機會：顧客為什麼會選我們？（一句話）<span class="req">*</span></label>
+  <textarea id="opportunity" data-k="opportunity" maxlength="100" placeholder="例：附近缺少平價、現煮、可預點不用排隊的咖啡。"></textarea>
+  <h3>成本分析：售價與每份成本</h3>
+  <div class="grid2">
+    <div><label class="f" for="price">主力產品售價（元）<span class="req">*</span></label>
+      <div class="numrow"><input type="number" id="price" data-k="price" data-num="1" min="1" max="100000" step="1" inputmode="numeric" placeholder="例：75"><select data-src="price" aria-label="售價資料性質"></select></div></div>
+    <div><label class="f" for="rate">變動成本率（%）<span class="req">*</span></label>
+      <p class="hint">每賣 100 元要花多少在食材、杯子包材、平台抽成。教學假設 30%–40%。</p>
+      <div class="numrow"><input type="number" id="rate" data-k="rate" data-num="1" min="0" max="95" step="1" inputmode="decimal"><select data-src="rate" aria-label="變動成本率資料性質"></select></div></div>
+  </div>
+  <div class="results" id="res3"></div>
+  <label class="f" for="priceReason">訂價理由：成本、競品、顧客願付<span class="req">*</span></label>
+  <textarea id="priceReason" data-k="priceReason" maxlength="130" placeholder="例：高於超商約 60 元反映現煮品質，低於咖啡館 100 元以上，符合學生預算。"></textarea>
+  <label class="f" for="techIdea">科技創新導入（選填）：要不要用科技提高效率？代價是什麼？</label>
+  <input type="text" id="techIdea" data-k="techIdea" maxlength="60" placeholder="例：LINE 預點＋平板收銀（2 萬元列入設備）；不買自助點餐機">
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo3"></div></details>
+</div>
+</section>
+
+<!-- 4 Develop -->
+<section class="step" data-step="4">
+<div class="card">
+  <div class="head"><span class="dd dev">Develop 發展｜發散</span><span class="tag m">課程主題 3：創業方案提出</span></div>
+  <h2>步驟 4｜三種經營方案、決策矩陣與創新經營方式</h2>
+  <div class="todo"><b>這一頁要完成（約 10 分鐘）</b><ol><li>同學先想 3 種不同經營方式，AI 補 1 案（選填）</li><li>用決策矩陣打分，選定方案與店型</li><li>寫一個創新經營方式與不同意見的整合</li></ol></div>
+  <div class="grid2">
+    <div><label class="f" for="ideaA">方案 A（同學）<span class="req">*</span></label><input type="text" id="ideaA" data-k="ideaA" maxlength="40" placeholder="例：校門口外帶咖啡攤＋LINE 預點"></div>
+    <div><label class="f" for="ideaB">方案 B（同學）<span class="req">*</span></label><input type="text" id="ideaB" data-k="ideaB" maxlength="40" placeholder="例：宿舍區自助咖啡販賣機"></div>
+    <div><label class="f" for="ideaC">方案 C（同學）<span class="req">*</span></label><input type="text" id="ideaC" data-k="ideaC" maxlength="40" placeholder="例：教室咖啡團購直送"></div>
+    <div><label class="f" for="ideaAI">方案 D（AI 補充，選填）</label><input type="text" id="ideaAI" data-k="ideaAI" maxlength="40" placeholder="例：與系學會合作的 10 杯預購卡"></div>
+  </div>
+  <h3>決策矩陣（1 分最低、5 分最高）</h3>
+  <p class="hint">比較每個方案的優缺點與可行性；分數是討論工具，最後仍要寫理由。</p>
+  <div class="mtx-wrap"><table class="mtx" id="mtx"></table></div>
+  <div class="grid2">
+    <div><label class="f" for="shop">選定的餐飲店型（自由填寫）<span class="req">*</span></label><input type="text" id="shop" data-k="shop" maxlength="30" placeholder="例：校園外帶早餐咖啡攤"></div>
+    <div></div>
+  </div>
+  <label class="f" for="choice">選擇理由：為什麼選它？其他方案輸在哪？<span class="req">*</span></label>
+  <textarea id="choice" data-k="choice" maxlength="100" placeholder="例：選 A（17 分）：痛點最直接；B 機台投資高、C 外送人力不穩。"></textarea>
+  <label class="f" for="innovation">創新經營方式：做什麼？改善了哪個經濟指標（銷量、成本、現金流、需求穩定）？<span class="req">*</span></label>
+  <textarea id="innovation" data-k="innovation" maxlength="120" placeholder="例：LINE 預點分散尖峰訂單，提高尖峰產能；10 杯預購卡先收現金、穩定需求。"></textarea>
+  <label class="f" for="discussion">組內不同意見與最後如何整合<span class="req">*</span></label>
+  <textarea id="discussion" data-k="discussion" maxlength="100" placeholder="例：財務隊擔心租金，市場隊認為人流最集中；整合為先選小攤位並做快閃測試。"></textarea>
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo4"></div></details>
+</div>
+</section>
+
+<!-- 5 Deliver 初期投資 -->
+<section class="step" data-step="5">
+<div class="card">
+  <div class="head"><span class="dd del">Deliver 交付｜收斂</span><span class="tag m">報告 ③ 初期投資成本估算</span></div>
+  <h2>步驟 5｜初期投資：裝潢＋設備</h2>
+  <div class="todo"><b>這一頁要完成（約 10 分鐘）</b><ol><li>選一個最接近的參考店型（會帶入預設值）</li><li>至少調整一項金額並說明原因</li><li>標示資料性質：教學假設／小組估計／已查證</li></ol></div>
+  <p class="hint">參考店型只是起點，你們的店型可以完全不同。所有預設值都是<b>教學假設</b>，不是市場報價。</p>
+  <div class="presets" id="presets"></div>
+  <div class="btns"><button class="btn alt" id="applyPreset" type="button">把選取的參考值帶入（步驟 3、5、6）</button></div>
+  <div class="grid2">
+    <div><label class="f" for="renovation">店面裝潢（元）<span class="req">*</span></label>
+      <p class="hint">讓店能開門的一次性工程：招牌、水電管線、吧台、燈具。</p>
+      <div class="numrow"><input type="number" id="renovation" data-k="renovation" data-num="1" min="0" step="1000" inputmode="numeric"><select data-src="renovation" aria-label="裝潢資料性質"></select></div></div>
+    <div><label class="f" for="equipment">設備購置（元）<span class="req">*</span></label>
+      <p class="hint">營業用機器：咖啡機、冰箱、爐具、收銀機。自助點餐機為選配，非必填。</p>
+      <div class="numrow"><input type="number" id="equipment" data-k="equipment" data-num="1" min="0" step="1000" inputmode="numeric"><select data-src="equipment" aria-label="設備資料性質"></select></div></div>
+  </div>
+  <label class="f" for="invItems">主要項目（選填，簡單列即可）</label>
+  <input type="text" id="invItems" data-k="invItems" maxlength="80" placeholder="例：咖啡機 12 萬、磨豆機 3 萬、製冰機 4 萬、冰箱 3 萬、平板 2 萬">
+  <label class="f" for="investmentReason">調整了哪一項？為什麼？資料從哪裡來？<span class="req">*</span></label>
+  <textarea id="investmentReason" data-k="investmentReason" maxlength="110" placeholder="例：攤位較小，裝潢由 15 萬降為 12 萬；設備為教學假設，尚未取得報價。"></textarea>
+  <div class="results" id="res5"></div>
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo5"></div></details>
+</div>
+</section>
+
+<!-- 6 營收成本 -->
+<section class="step" data-step="6">
+<div class="card">
+  <div class="head"><span class="dd del">Deliver 交付｜收斂</span><span class="tag m">報告 ④ 營收與成本分析</span></div>
+  <h2>步驟 6｜每月營收、成本與營業盈餘</h2>
+  <div class="todo"><b>這一頁要完成（約 15 分鐘）</b><ol><li>填主力產品每月銷量</li><li>確認租金、固定人事、其他固定費用、折舊年限</li><li>看自動試算的月營業盈餘</li></ol></div>
+  <div class="grid2">
+    <div><label class="f" for="qty">主力產品每月銷售數量（份）<span class="req">*</span></label>
+      <p class="hint">不用填每天營業天數；想怎麼推估都可以，寫在下方理由。</p>
+      <div class="numrow"><input type="number" id="qty" data-k="qty" data-num="1" min="0" step="10" inputmode="numeric" placeholder="例：2400"><select data-src="qty" aria-label="月銷量資料性質"></select></div></div>
+    <div><label class="f" for="rent">每月租金（元）<span class="req">*</span></label>
+      <p class="hint">每月付給房東或攤位主的錢；市集攤位費也算這項。</p>
+      <div class="numrow"><input type="number" id="rent" data-k="rent" data-num="1" min="0" step="1000" inputmode="numeric"><select data-src="rent" aria-label="租金資料性質"></select></div></div>
+    <div><label class="f" for="staff">每月固定人事費（元）<span class="req">*</span></label>
+      <p class="hint">不論賣多少都要付的薪資（含雇主負擔的勞健保）。組員自己顧店可填 0，但結論要說明。</p>
+      <div class="numrow"><input type="number" id="staff" data-k="staff" data-num="1" min="0" step="1000" inputmode="numeric"><select data-src="staff" aria-label="人事費資料性質"></select></div></div>
+    <div><label class="f" for="other">每月其他固定費用（元，選填）</label>
+      <p class="hint">水電基本費、網路、系統月費、清潔費等。</p>
+      <div class="numrow"><input type="number" id="other" data-k="other" data-num="1" min="0" step="500" inputmode="numeric"><select data-src="other" aria-label="其他固定費用資料性質"></select></div></div>
+    <div><label class="f" for="years">裝潢與設備使用年限（年）<span class="req">*</span></label>
+      <p class="hint">折舊＝初期投資 ÷（年限 × 12），系統自動計算。折舊是會計分攤，不是每月真的再付一次錢。</p>
+      <div class="numrow"><input type="number" id="years" data-k="years" data-num="1" min="1" max="20" step="1" inputmode="numeric"><span class="unit">年</span></div></div>
+    <div><label class="f" for="qtyReason">月銷量怎麼推估的？</label>
+      <input type="text" id="qtyReason" data-k="qtyReason" maxlength="80" placeholder="例：尖峰每天約 100 杯 × 每月約 24 天"></div>
+  </div>
+  <label class="f" for="fixedReason">成本假設說明</label>
+  <input type="text" id="fixedReason" data-k="fixedReason" maxlength="80" placeholder="例：1 位全職人員；老闆本人薪資未計入；租金為教學假設">
+  <h3>自動試算</h3>
+  <div class="results" id="res6"></div>
+  <div class="formula" id="formula6"></div>
+</div>
+</section>
+
+<!-- 7 損平、回收、ROI -->
+<section class="step" data-step="7">
+<div class="card">
+  <div class="head"><span class="dd del">Deliver 交付｜測試</span><span class="tag m">報告 ⑤ 損益兩平　⑥ 回收期與 ROI</span></div>
+  <h2>步驟 7｜損益兩平、回收期、ROI 與危機卡</h2>
+  <div class="todo"><b>這一頁要完成（約 15 分鐘）</b><ol><li>讀懂自動算出的指標，看危機卡</li><li>決定是否建議創業，寫出修正方案</li><li>勾選用到的經濟學概念，舉一個例子</li></ol></div>
+  <div class="results" id="res7"></div>
+  <h3>危機卡：如果月銷量少 30%？</h3>
+  <div class="results" id="res7low"></div>
+  <div class="formula" id="formula7"></div>
+  <label class="f" for="verdict">結論：是否建議創業？<span class="req">*</span></label>
+  <select id="verdict" data-k="verdict">
+    <option value="">請選擇</option><option>建議創業</option><option>有條件建議創業</option><option>暫不建議創業</option>
+  </select>
+  <label class="f" for="decision">判斷依據（請引用至少兩個數字）<span class="req">*</span></label>
+  <textarea id="decision" data-k="decision" maxlength="130" placeholder="例：正常情境月營業盈餘約 4.4 萬，回收約 7.2 個月；但銷量少 30% 時盈餘只剩約 0.9 萬。"></textarea>
+  <label class="f" for="revision">修正方案：改價？縮規模？先快閃測試？<span class="req">*</span></label>
+  <textarea id="revision" data-k="revision" maxlength="150" placeholder="例：先以市集快閃攤測試 4 週，確認月銷量可達損益兩平以上再承租；寒暑假改接團體訂單。"></textarea>
+  <p class="hint">結論可以是「暫不建議創業」，理由充分一樣是好報告。</p>
+  <label class="f">本組用到的經濟學概念（至少勾 2 個）<span class="req">*</span></label>
+  <div class="chips" id="econ"></div>
+  <label class="f" for="econApply">舉一個例子：你們怎麼用這些概念做判斷？<span class="req">*</span></label>
+  <textarea id="econApply" data-k="econApply" maxlength="110" placeholder="例：每杯邊際貢獻 48.75 元，固定成本 7.3 萬，所以每月至少要賣 1,498 杯。"></textarea>
+  <details class="demo"><summary>看示範組答案</summary><div class="in" id="demo7"></div></details>
+</div>
+</section>
+
+<!-- 8 回饋反思交件 -->
+<section class="step" data-step="8">
+<div class="card">
+  <div class="head"><span class="dd fb">業師回饋與反思</span><span class="tag m">課程主題 5：業師評分與回饋；學生修正與反思</span></div>
+  <h2>步驟 8｜業師回饋、修正與反思，然後交件</h2>
+  <div class="todo"><b>這一頁要完成（約 15 分鐘）</b><ol><li>記錄業師回饋，寫下修正與反思</li><li>補齊資料來源（至少兩種類型）與 AI 使用紀錄</li><li>檢查完成度 → 產生報告 → 另存 PDF → 組長上傳 TronClass</li></ol></div>
+  <label class="f" for="feedback">業師回饋重點<span class="req">*</span></label>
+  <input type="text" id="feedback" data-k="feedback" maxlength="80" placeholder="例：寒暑假人流掉一半怎麼辦？75 元的依據是什麼？">
+  <label class="f" for="afterFix">依回饋做了哪些修正？<span class="req">*</span></label>
+  <textarea id="afterFix" data-k="afterFix" maxlength="100" placeholder="例：加入寒暑假接團體訂單；訂價理由補上三家競品實際售價與來源。"></textarea>
+  <label class="f" for="reflection">反思：原本怎麼想？現在怎麼想？學到什麼？<span class="req">*</span></label>
+  <textarea id="reflection" data-k="reflection" maxlength="110" placeholder="例：原本以為 ROI 越高越好，做危機卡後才發現月銷量假設最關鍵。"></textarea>
+  <h3>資料來源</h3>
+  <label class="f">使用了哪些類型的來源？（至少 2 種）<span class="req">*</span></label>
+  <div class="chips" id="srcTypes"></div>
+  <label class="f" for="sources">資料來源與查證方式<span class="req">*</span></label>
+  <p class="hint">網址、實地觀察時間地點、官網菜單；哪些數字是教學假設也請寫明。</p>
+  <textarea id="sources" data-k="sources" maxlength="160" placeholder="例：競品價格：Google 地圖與官網菜單（11/29 查）；租金、人事、設備：教學假設；人流：11/29 7:45–8:00 實地觀察。"></textarea>
+  <h3>AI 使用紀錄</h3>
+  <label class="inline-check"><input type="checkbox" id="aiNone" data-k="aiNone"> 本組沒有使用 AI</label>
+  <div id="aiFields">
+    <div class="grid2">
+      <div><label class="f" for="aiTool">使用的 AI 工具</label><input type="text" id="aiTool" data-k="aiTool" maxlength="30" placeholder="例：ChatGPT、Claude、Gemini"></div>
+      <div><label class="f" for="aiAsk">問了什麼？</label><input type="text" id="aiAsk" data-k="aiAsk" maxlength="70" placeholder="例：補充第四個經營方案，並扮演投資人提出質疑"></div>
+    </div>
+    <div class="grid2">
+      <div><label class="f" for="aiAdopt">採用了哪些建議？</label><textarea id="aiAdopt" data-k="aiAdopt" maxlength="80" placeholder="例：採用預購咖啡卡作為經營方式"></textarea></div>
+      <div><label class="f" for="aiReject">沒採用哪些？為什麼？</label><textarea id="aiReject" data-k="aiReject" maxlength="80" placeholder="例：AI 說每日人流 5,000 人，但沒有來源，不採用"></textarea></div>
+    </div>
+  </div>
+  <h3>完成度檢查</h3>
+  <ul class="check" id="checklist"></ul>
+  <div class="btns">
+    <button class="btn big" id="openReport" type="button">產生報告（預覽 → 列印／另存 PDF）</button>
+  </div>
+  <div class="btns">
+    <button class="btn alt" id="backup" type="button">下載備份（JSON）</button>
+    <button class="btn alt" id="importBtn" type="button">匯入備份</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn warn" id="reset" type="button">清除全部重填</button>
+  </div>
+</div>
+<div class="card steps-tron">
+  <h2>如何繳交到 TronClass</h2>
+  <ol>
+    <li>按「產生報告」，確認預覽約 4 頁。</li>
+    <li>按「列印／另存 PDF」：
+      <br><b>Windows／Mac（Chrome、Edge、Safari）</b>：目的地選「另存為 PDF／儲存為 PDF」，紙張 A4，「邊界」選「預設」，勾選「背景圖形」。
+      <br><b>iPhone（Safari）</b>：列印畫面點右上角「分享」圖示 →「儲存到檔案」。
+      <br><b>Android（Chrome）</b>：印表機選「儲存為 PDF」→ 下載。</li>
+    <li>檔名建議：<b>第X組_創業可行性評估報告.pdf</b>。</li>
+    <li>組長登入 TronClass → 本課程 → 指定作業 → 上傳 PDF → 按「提交」。每組交一份。</li>
+    <li>交件後，每人依自己的真實經驗獨立填寫問卷（不影響成績）。</li>
+  </ol>
+  <p class="hint">提醒：本網站是靜態網頁，不會自動把答案傳給老師；也不是多人共編。換裝置時請用「下載備份／匯入備份」。</p>
+</div>
+</section>
+</main>
+
+<div class="nav"><div class="nav-in">
+  <button class="btn alt" id="prev" type="button">← 上一步</button>
+  <div class="pos" id="pos"></div>
+  <button class="btn" id="next" type="button">下一步 →</button>
+</div></div>
+</div>
+
+<div id="reportWrap" aria-label="報告預覽">
+  <div class="rbar">
+    <button class="btn alt" id="closeReport" type="button">← 返回編輯</button>
+    <button class="btn big" id="printReport" type="button">列印／另存 PDF</button>
+    <div class="msg" id="reportMsg"></div>
+  </div>
+  <div class="sheet-holder" id="sheets"></div>
+</div>
+<div id="measure" aria-hidden="true" style="position:absolute;left:-9999px;top:0;visibility:hidden"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// 共用財務公式（PPT、Word、網頁皆使用同一份）
+function calcFinance(x) {
+  const n = v => { const k = Number(v); return Number.isFinite(k) && k > 0 ? k : 0; };
+  const price = n(x.price), qty = n(x.qty);
+  const rate = Math.min(0.95, n(x.rate) / 100);
+  const years = n(x.years) || 5;
+  const initial = n(x.renovation) + n(x.equipment);
+  const dep = initial / (years * 12);
+  const revenue = price * qty;
+  const variable = revenue * rate;
+  const cashFixed = n(x.rent) + n(x.staff) + n(x.other);
+  const fixed = cashFixed + dep;
+  const profit = revenue - variable - fixed;
+  const breakEven = rate < 1 ? fixed / (1 - rate) : null;
+  const breakEvenQty = price > 0 && breakEven !== null ? Math.ceil(breakEven / price - 1e-9) : null;
+  const cashFlow = profit + dep;
+  const payback = cashFlow > 0 && initial > 0 ? initial / cashFlow : null;
+  const roi = initial > 0 ? profit * 12 / initial * 100 : null;
+  const lowQty = qty * 0.7, lowRevenue = price * lowQty;
+  const lowProfit = lowRevenue * (1 - rate) - fixed;
+  const lowCash = lowProfit + dep;
+  const lowPayback = lowCash > 0 && initial > 0 ? initial / lowCash : null;
+  const lowRoi = initial > 0 ? lowProfit * 12 / initial * 100 : null;
+  const safety = revenue > 0 && breakEven !== null ? (revenue - breakEven) / revenue * 100 : null;
+  return { price, qty, rate, years, initial, dep, revenue, variable, cashFixed, fixed, profit, breakEven, breakEvenQty, cashFlow, payback, roi, lowQty, lowRevenue, lowProfit, lowCash, lowPayback, lowRoi, safety };
+}
+
+
+(function () {
+  'use strict';
+  var CASE = {"presets": [{"id": "coffee", "name": "外帶咖啡／飲料攤（約 3–5 坪）", "renovation": 120000, "equipment": 240000, "rent": 25000, "staff": 36000, "other": 6000, "rate": 35, "years": 5, "note": "示範案例使用；1 位全職人員"}, {"id": "popup", "name": "市集快閃攤（最小測試版）", "renovation": 20000, "equipment": 60000, "rent": 8000, "staff": 0, "other": 2000, "rate": 40, "years": 3, "note": "攤位費當租金；由組員自己顧攤，人事暫列 0"}, {"id": "breakfast", "name": "小型外帶早餐／餐盒店（約 8–10 坪）", "renovation": 250000, "equipment": 300000, "rent": 40000, "staff": 70000, "other": 10000, "rate": 38, "years": 5, "note": "2 位全職人員"}, {"id": "drink", "name": "手搖飲／甜點外帶店（約 8–10 坪）", "renovation": 200000, "equipment": 350000, "rent": 35000, "staff": 70000, "other": 8000, "rate": 32, "years": 5, "note": "2 位全職人員"}, {"id": "dinein", "name": "小型內用餐廳（約 15–20 坪）", "renovation": 600000, "equipment": 500000, "rent": 60000, "staff": 140000, "other": 15000, "rate": 38, "years": 5, "note": "4 位全職人員"}], "demo": {"team": "示範組（講師示範）", "members": "組長 1、記錄 1、市場偵探 3、財務師 3、AI 查核員 1、提案手 1", "shop": "校園外帶早餐咖啡攤", "brand": "早八快取咖啡站", "product": "早八拿鐵（大杯，冷熱皆可）", "price": 75, "qty": 2400, "rate": 35, "renovation": 120000, "equipment": 240000, "rent": 25000, "staff": 36000, "other": 6000, "years": 5, "persona": "小安，大二，住校外，週一到週五有 4 天早八；早餐預算 80–100 元，搭捷運到輔大站再走到校門。", "pains": ["早八前在早餐店排隊 10 分鐘以上，差點遲到", "不知道餐點何時做好，只能在門口乾等", "超商咖啡快，但口味單調、沒有現煮感", "想邊走邊吃，但很多早餐不好拿、會滴"], "pov": "趕早八的大學生需要在 3 分鐘內拿到一杯好喝的熱咖啡，因為他們最怕排隊遲到，又不想每天只喝超商咖啡。", "ideas": [{"k": "A", "t": "校門口外帶咖啡攤＋LINE 預點、到點即取", "by": "學生"}, {"k": "B", "t": "宿舍區自助咖啡販賣機", "by": "學生"}, {"k": "C", "t": "教室咖啡團購直送（前一晚下單）", "by": "學生"}, {"k": "D", "t": "與系學會合作的 10 杯咖啡預購卡", "by": "AI 補充"}], "matrix": {"criteria": ["需求強度", "與競品差異", "執行可行性", "投資負擔小"], "rows": [["A 外帶咖啡攤＋預點", 5, 4, 4, 4], ["B 自助咖啡販賣機", 3, 3, 3, 2], ["C 教室團購直送", 4, 3, 3, 5], ["D 預購卡（AI）", 3, 4, 4, 5]]}, "choice": "選 A（17 分）：痛點最直接，可用預點做出差異；B 機台投資高且無現煮感；C 外送人力不穩；D 單獨不成店，併入 A 作經營方式。", "discussion": "財務隊擔心 A 的租金壓力，市場隊認為人流最集中；整合結果：先選小攤位、以預點提高尖峰產能，並在結論中加入快閃測試。", "location": "輔大周邊：捷運輔大站往校門的通勤動線", "areaFeature": "平日 7:30–9:00 學生與教職員步行通過最集中；午後人流分散；寒暑假人流明顯下降（需實地觀察 15 分鐘人數佐證）。", "customer": "趕早八的學生、教職員與附近上班族；重視速度、價格約 60–90 元。", "trend": "外帶、手機預點與平價咖啡持續普及，競爭激烈（請引用政府統計或產業報告並附來源；查不到寫「待查」）。", "competitors": [{"name": "競品 A：連鎖便利商店咖啡", "product": "大杯拿鐵｜約 55–65 元", "feature": "快、24 小時；口味選擇少、無預點取餐", "source": "示範假設，課堂請實地或官網查證"}, {"name": "競品 B：傳統早餐店", "product": "咖啡／奶茶｜約 30–50 元", "feature": "餐點多、便宜；尖峰排隊久、等待時間不確定", "source": "示範假設，課堂請實地查證"}, {"name": "競品 C：連鎖咖啡館", "product": "拿鐵｜約 100–150 元", "feature": "品質與空間佳；價格高、不在通勤動線上", "source": "示範假設，課堂請官網查證"}], "opportunity": "附近缺少『平價、現煮、可預點不用排隊』的咖啡；我們用 LINE 預點＋到點即取，主打 3 分鐘內拿到。", "priceReason": "高於超商（約 60 元）反映現煮品質與預點便利；低於連鎖咖啡館（100 元以上）符合學生預算；以 35% 變動成本率估算，每杯變動成本約 26 元。", "investmentItems": [["裝潢", "招牌與攤位外觀", 40000], ["裝潢", "水電管線", 50000], ["裝潢", "吧台工作台", 30000], ["設備", "半自動咖啡機", 120000], ["設備", "磨豆機", 30000], ["設備", "製冰機", 40000], ["設備", "冷藏冰箱", 30000], ["設備", "收銀＋預點平板", 20000]], "qtyReason": "尖峰 1.5 小時每天約 100 杯，每月約 24 個營業日，推估約 2,400 杯（僅為推估思路，非必填）。", "fixedReason": "租金、人事、其他固定費用均為教學假設；1 位全職人員，老闆本人薪資未計入。", "decision": "有條件建議創業：正常情境月營業盈餘約 4.4 萬元，回收約 7.2 個月；但若月銷量少 30%，盈餘只剩約 0.9 萬元。", "revision": "① 先以市集快閃攤測試 4 週，確認每月可賣到損益兩平約 1,498 杯以上再承租；② 寒暑假改接系學會與企業訂單；③ 若老闆需支薪 3 萬元，月盈餘降至約 1.4 萬元，需重新評估。", "sources": "競品價格：課堂實地或官網查證（示範版為假設）；租金、人事、設備：講師教學假設；產業趨勢：待查政府統計。", "ai": {"tool": "生成式 AI 聊天工具（請寫實際使用的工具名稱）", "ask": "請 AI 補充第四種構想，並扮演挑剔的投資人提出 3 個質疑。", "adopt": "採用：預購咖啡卡（列為經營方法）；採用：寒暑假淡季風險提醒。", "reject": "未採用：AI 宣稱『該商圈每日人流 5,000 人』，因無可查證來源。"}, "food": "現煮咖啡（早八拿鐵）", "facets": [["顧客", "尖峰排隊 10 分鐘、怕早八遲到"], ["產品", "超商咖啡口味單調、缺現煮感"], ["營運", "早餐店尖峰產能不足，等待時間不確定"], ["財務", "學生早餐預算約 80–100 元"], ["競爭", "附近多早餐店與超商，缺少可預點的咖啡"]], "tech": "LINE 預點＋平板收銀（2 萬元，列入設備）；不購買自助點餐機。", "innovation": "LINE 預點把尖峰訂單分散到前一晚與通勤途中，提高尖峰產能；搭配 10 杯預購卡先收現金、穩定需求，降低銷量不確定。", "econConcepts": ["需求與價格", "固定成本與變動成本", "邊際貢獻", "損益兩平", "機會成本", "投資報酬"], "econApply": "每杯邊際貢獻 48.75 元，固定成本 7.3 萬，所以每月至少賣 1,498 杯；老闆自己的薪水是機會成本，納入後盈餘降為 1.4 萬。", "sourceTypes": ["實地觀察", "官網或菜單", "政府或產業統計"], "feedback": "業師提問：寒暑假人流掉一半怎麼辦？75 元的依據是什麼？", "afterFix": "加入寒暑假接系學會與企業團體訂單；在訂價理由補上三家競品實際售價與來源。", "reflection": "原本以為 ROI 越高越好，做危機卡後才發現月銷量假設最關鍵；AI 給的人流數字沒有來源，不能直接用。"}, "limits": "回收期與 ROI 為課堂教學估算：未計稅負、利息、開辦費與週轉金、創業者本人薪資、淡旺季差異，也未考慮貨幣時間價值（不折現）。設備購置已列為初期投資，因此回收期改用『月營運現金流』（加回折舊）避免重複扣除；ROI 則使用扣除折舊後的『會計營業盈餘』。"};
+  var KEY = 'shopFeasibility_v4';
+  var V3_KEY = 'aiStartupWorkshop_v3';
+  var OLD_KEYS = ['moeWorkshop1129v2', 'moeWorkshop1124v1'];
+  var SRC_OPTS = ['教學假設', '小組估計', '已查證'];
+  var FACETS = [['cust', '顧客'], ['prod', '產品'], ['ops', '營運'], ['fin', '財務'], ['comp', '競爭']];
+  var ECON = ['需求與價格', '替代品與競爭', '固定成本與變動成本', '邊際貢獻', '損益兩平', '機會成本', '投資報酬與現金流', '敏感度分析'];
+  var SRC_TYPES = ['實地觀察', '官網或菜單', '政府或產業統計', '新聞報導', '顧客訪談', 'AI 回答（已查到原始來源）'];
+  var CRIT = ['需求強度', '與競品差異', '執行可行性', '投資負擔小'];
+  var IDEAS = [['A', 'ideaA'], ['B', 'ideaB'], ['C', 'ideaC'], ['D', 'ideaAI']];
+  var STEP_NAMES = ['開始', '1 探索', '2 定義', '3 經濟分析', '4 創業方案', '5 初期投資', '6 營收成本', '7 損平ROI', '8 回饋交件'];
+  var NUM_KEYS = ['price', 'qty', 'rate', 'renovation', 'equipment', 'rent', 'staff', 'other', 'years'];
+  var P0 = CASE.presets[0];
+  function defaults() {
+    return {
+      v: 4, team: '', brand: '', members: '', pain: '', facets: { cust: '', prod: '', ops: '', fin: '', comp: '' }, persona: '', trend: '',
+      pov: '', product: '', location: '', areaFeature: '', customer: '',
+      comps: [{ name: '', product: '', feature: '', source: '' }, { name: '', product: '', feature: '', source: '' }, { name: '', product: '', feature: '', source: '' }],
+      opportunity: '', price: '', rate: P0.rate, priceReason: '', techIdea: '',
+      ideaA: '', ideaB: '', ideaC: '', ideaAI: '', matrix: { A: [0, 0, 0, 0], B: [0, 0, 0, 0], C: [0, 0, 0, 0], D: [0, 0, 0, 0] }, shop: '', choice: '', innovation: '', discussion: '',
+      preset: P0.id, renovation: P0.renovation, equipment: P0.equipment, invItems: '', investmentReason: '',
+      qty: '', rent: P0.rent, staff: P0.staff, other: P0.other, years: P0.years, qtyReason: '', fixedReason: '',
+      verdict: '', decision: '', revision: '', econ: [], econApply: '',
+      feedback: '', afterFix: '', reflection: '', sourceTypes: [], sources: '', aiNone: false, aiTool: '', aiAsk: '', aiAdopt: '', aiReject: '',
+      src: { price: '小組估計', qty: '小組估計', rate: '教學假設', renovation: '教學假設', equipment: '教學假設', rent: '教學假設', staff: '教學假設', other: '教學假設' },
+      step: 0, updated: ''
+    };
+  }
+  var d = defaults();
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return n === null || !isFinite(n) ? '—' : 'NT$ ' + Math.round(n).toLocaleString('en-US'); }
+  function num(n) { return n === null || !isFinite(n) ? '—' : Math.round(n).toLocaleString('en-US'); }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+
+  // ---------- 儲存 ----------
+  function str(v, n) { return String(v == null ? '' : v).slice(0, n || 400); }
+  function sanitize(o) {
+    var base = defaults();
+    if (!o || typeof o !== 'object') return base;
+    Object.keys(base).forEach(function (k) {
+      if (!(k in o)) return;
+      var v = o[k];
+      if (k === 'comps') {
+        if (Array.isArray(v)) base.comps = base.comps.map(function (c, i) { var s = v[i] || {}; return { name: str(s.name, 30), product: str(s.product, 40), feature: str(s.feature, 60), source: str(s.source, 60) }; });
+      } else if (k === 'src') {
+        if (v && typeof v === 'object') Object.keys(base.src).forEach(function (s) { if (SRC_OPTS.indexOf(v[s]) >= 0) base.src[s] = v[s]; });
+      } else if (k === 'facets') {
+        if (v && typeof v === 'object') FACETS.forEach(function (f) { base.facets[f[0]] = str(v[f[0]], 36); });
+      } else if (k === 'matrix') {
+        if (v && typeof v === 'object') ['A', 'B', 'C', 'D'].forEach(function (x) { if (Array.isArray(v[x])) base.matrix[x] = [0, 1, 2, 3].map(function (j) { var n = parseInt(v[x][j], 10); return n >= 1 && n <= 5 ? n : 0; }); });
+      } else if (k === 'econ') {
+        if (Array.isArray(v)) base.econ = v.filter(function (x) { return ECON.indexOf(x) >= 0; });
+      } else if (k === 'sourceTypes') {
+        if (Array.isArray(v)) base.sourceTypes = v.filter(function (x) { return SRC_TYPES.indexOf(x) >= 0; });
+      } else if (k === 'v') base.v = 4;
+      else if (k === 'aiNone') base.aiNone = !!v;
+      else if (k === 'step') base.step = Math.max(0, Math.min(8, parseInt(v, 10) || 0));
+      else if (NUM_KEYS.indexOf(k) >= 0) base[k] = (v === '' || v === null) ? '' : (isFinite(Number(v)) ? Number(v) : base[k]);
+      else base[k] = str(v);
+    });
+    return base;
+  }
+  function migrateOld(o) {
+    // 由更早的舊版工作台帶入相同意義的欄位；已刪除的舊欄位與舊折舊金額不帶入
+    var n = {};
+    ['team', 'members', 'pain', 'discussion', 'location', 'customer', 'shop', 'product', 'price', 'priceReason', 'renovation', 'equipment', 'investmentReason', 'rate', 'rent', 'staff', 'fixedReason', 'decision'].forEach(function (k) { if (o[k] !== undefined) n[k] = o[k]; });
+    if (o.ideas) n.ideaA = String(o.ideas).slice(0, 40);
+    if (o.market) n.areaFeature = String(o.market).slice(0, 110);
+    if (o.strategy) n.opportunity = String(o.strategy).slice(0, 100);
+    if (o.monthlyQty !== undefined) n.qty = o.monthlyQty;
+    if (Array.isArray(o.rivals)) n.comps = o.rivals.map(function (r) { return { name: r.name, product: '', feature: r.detail, source: r.source }; });
+    n.preset = 'custom';
+    return n;
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { d = sanitize(JSON.parse(raw)); return; }
+      var v3 = localStorage.getItem(V3_KEY);
+      if (v3) { d = sanitize(JSON.parse(v3)); setTimeout(function () { toast('已帶入上一版工作台資料，請補齊新增欄位'); }, 600); return; }
+      for (var i = 0; i < OLD_KEYS.length; i++) {
+        var o = localStorage.getItem(OLD_KEYS[i]);
+        if (o) { d = sanitize(migrateOld(JSON.parse(o))); setTimeout(function () { toast('已帶入舊版工作台資料，請重新檢查每一步'); }, 600); return; }
+      }
+    } catch (e) { d = defaults(); }
+  }
+  var saveTimer = null;
+  function saveNow() {
+    try {
+      d.updated = new Date().toISOString();
+      localStorage.setItem(KEY, JSON.stringify(d));
+      var t = new Date();
+      $('saved').textContent = '已自動儲存 ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+    } catch (e) { $('saved').textContent = '⚠ 無法自動儲存，請下載備份'; }
+  }
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 250); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveNow(); });
+  window.addEventListener('pagehide', saveNow);
+
+  // ---------- 動態欄位 ----------
+  function buildDynamic() {
+    $('facets').innerHTML = FACETS.map(function (f) {
+      var ph = { cust: '例：尖峰排隊 10 分鐘、怕遲到', prod: '例：超商咖啡口味單調', ops: '例：早餐店尖峰產能不足', fin: '例：學生早餐預算約 80–100 元', comp: '例：附近缺少可預點的咖啡' }[f[0]];
+      return '<div class="facet"><b>' + f[1] + '</b><input type="text" data-fc="' + f[0] + '" maxlength="36" aria-label="' + f[1] + '面向" placeholder="' + ph + '"></div>';
+    }).join('');
+    var h = '';
+    for (var i = 0; i < 3; i++) {
+      h += '<div class="comp"><h4>競爭店家 ' + (i + 1) + (i < 2 ? '<span style="color:#E8553D">*</span>' : '（選填）') + '</h4><div class="grid2">' +
+        '<div><label class="f" for="c' + i + 'name">店名或店型</label><input type="text" id="c' + i + 'name" data-c="' + i + '" data-f="name" maxlength="30" placeholder="例：連鎖便利商店咖啡"></div>' +
+        '<div><label class="f" for="c' + i + 'product">主力產品｜售價</label><input type="text" id="c' + i + 'product" data-c="' + i + '" data-f="product" maxlength="40" placeholder="例：大杯拿鐵｜約 60 元"></div>' +
+        '<div><label class="f" for="c' + i + 'feature">特色與弱點</label><input type="text" id="c' + i + 'feature" data-c="' + i + '" data-f="feature" maxlength="60" placeholder="例：快但口味單調、無預點"></div>' +
+        '<div><label class="f" for="c' + i + 'source">資料來源</label><input type="text" id="c' + i + 'source" data-c="' + i + '" data-f="source" maxlength="60" placeholder="例：官網菜單 11/29／實地觀察"></div>' +
+        '</div></div>';
+    }
+    $('comps').innerHTML = h;
+    var opts = '<option value="0">—</option>' + [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join('');
+    $('mtx').innerHTML = '<tr><th>方案</th>' + CRIT.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>總分</th></tr>' +
+      IDEAS.map(function (x) { return '<tr><td id="mx' + x[0] + 'name">' + x[0] + '</td>' + [0, 1, 2, 3].map(function (j) { return '<td><select data-mx="' + x[0] + '" data-j="' + j + '" aria-label="方案' + x[0] + ' ' + CRIT[j] + '">' + opts + '</select></td>'; }).join('') + '<td class="tot" id="mx' + x[0] + 'tot">—</td></tr>'; }).join('');
+    $('econ').innerHTML = ECON.map(function (e) { return '<label><input type="checkbox" data-econ="' + esc(e) + '">' + esc(e) + '</label>'; }).join('');
+    $('srcTypes').innerHTML = SRC_TYPES.map(function (e) { return '<label><input type="checkbox" data-st="' + esc(e) + '">' + esc(e) + '</label>'; }).join('');
+    $('presets').innerHTML = CASE.presets.map(function (p) {
+      return '<button type="button" class="preset" data-p="' + p.id + '"><b>' + esc(p.name) + '</b><span>裝潢 ' + num(p.renovation) + '｜設備 ' + num(p.equipment) + '<br>租金 ' + num(p.rent) + '｜人事 ' + num(p.staff) + '｜成本率 ' + p.rate + '%<br>' + esc(p.note) + '</span></button>';
+    }).join('') + '<button type="button" class="preset" data-p="custom"><b>自訂店型</b><span>不套用參考值，<br>直接修改下方金額</span></button>';
+    document.querySelectorAll('select[data-src]').forEach(function (s) { s.innerHTML = SRC_OPTS.map(function (o) { return '<option>' + o + '</option>'; }).join(''); });
+    $('stepNav').innerHTML = STEP_NAMES.map(function (n, i) { return '<button type="button" data-go="' + i + '">' + n + '</button>'; }).join('');
+    var D = CASE.demo;
+    $('demo1').innerHTML = '<p><b>痛點：</b>' + esc(D.pains.join('；')) + '</p>' + D.facets.map(function (f) { return '<p>・<b>' + esc(f[0]) + '：</b>' + esc(f[1]) + '</p>'; }).join('') + '<p><b>產業趨勢：</b>' + esc(D.trend) + '</p>';
+    $('demo2').innerHTML = '<p><b>POV：</b>' + esc(D.pov) + '</p><p><b>餐點：</b>' + esc(D.food) + '　<b>商圈：</b>' + esc(D.location) + '</p><p><b>特性：</b>' + esc(D.areaFeature) + '</p><p><b>需求：</b>' + esc(D.customer) + '</p>';
+    $('demo3').innerHTML = D.competitors.map(function (c) { return '<p>・' + esc(c.name) + '｜' + esc(c.product) + '｜' + esc(c.feature) + '（' + esc(c.source) + '）</p>'; }).join('') + '<p><b>市場機會：</b>' + esc(D.opportunity) + '</p><p><b>售價：</b>' + D.price + ' 元，變動成本率 ' + D.rate + '%，每杯邊際貢獻 ' + (D.price * (1 - D.rate / 100)).toFixed(2) + ' 元</p><p><b>訂價理由：</b>' + esc(D.priceReason) + '</p><p><b>科技導入：</b>' + esc(D.tech) + '</p><p class="hint">示範價格為教學假設，請查證你們自己的競品。</p>';
+    $('demo4').innerHTML = D.ideas.map(function (i) { return '<p><b>' + i.k + '（' + esc(i.by) + '）：</b>' + esc(i.t) + '</p>'; }).join('') + '<p><b>決策矩陣總分：</b>' + D.matrix.rows.map(function (r) { return esc(r[0]) + ' ' + r.slice(1).reduce(function (a, b) { return a + b; }, 0); }).join('、') + '</p><p><b>選擇：</b>' + esc(D.choice) + '</p><p><b>創新經營方式：</b>' + esc(D.innovation) + '</p><p><b>整合：</b>' + esc(D.discussion) + '</p>';
+    $('demo5').innerHTML = '<p>' + D.investmentItems.map(function (i) { return esc(i[0] + '｜' + i[1]) + ' ' + num(i[2]); }).join('；') + '</p><p><b>合計：</b>' + num(D.renovation + D.equipment) + ' 元（教學假設）</p>';
+    $('demo7').innerHTML = '<p><b>結論：</b>' + esc(D.decision) + '</p><p><b>修正：</b>' + esc(D.revision) + '</p><p><b>經濟學概念：</b>' + esc(D.econConcepts.join('、')) + '</p><p><b>應用：</b>' + esc(D.econApply) + '</p>';
+  }
+
+  // ---------- 綁定 ----------
+  function fillForm() {
+    document.querySelectorAll('[data-k]').forEach(function (el) {
+      var k = el.dataset.k;
+      if (el.type === 'checkbox') el.checked = !!d[k]; else el.value = d[k] === undefined ? '' : d[k];
+    });
+    document.querySelectorAll('[data-c]').forEach(function (el) { el.value = d.comps[+el.dataset.c][el.dataset.f] || ''; });
+    document.querySelectorAll('[data-fc]').forEach(function (el) { el.value = d.facets[el.dataset.fc] || ''; });
+    document.querySelectorAll('[data-mx]').forEach(function (el) { el.value = String(d.matrix[el.dataset.mx][+el.dataset.j] || 0); });
+    document.querySelectorAll('[data-econ]').forEach(function (el) { el.checked = d.econ.indexOf(el.dataset.econ) >= 0; el.parentNode.classList.toggle('on', el.checked); });
+    document.querySelectorAll('[data-st]').forEach(function (el) { el.checked = d.sourceTypes.indexOf(el.dataset.st) >= 0; el.parentNode.classList.toggle('on', el.checked); });
+    document.querySelectorAll('select[data-src]').forEach(function (el) { el.value = d.src[el.dataset.src]; });
+    document.querySelectorAll('.preset').forEach(function (b) { b.classList.toggle('on', b.dataset.p === d.preset); });
+    $('aiFields').style.display = d.aiNone ? 'none' : '';
+    document.querySelectorAll('textarea[maxlength],input[type=text][maxlength]').forEach(updateCount);
+  }
+  function updateCount(el) {
+    var c = el.nextElementSibling;
+    if (!c || !c.classList || !c.classList.contains('count')) { c = document.createElement('div'); c.className = 'count'; el.parentNode.insertBefore(c, el.nextSibling); }
+    var max = +el.getAttribute('maxlength'), len = el.value.length;
+    c.textContent = len + ' / ' + max + ' 字';
+    c.classList.toggle('full', len >= max);
+  }
+  function toggleList(arr, val, on) { var i = arr.indexOf(val); if (on && i < 0) arr.push(val); if (!on && i >= 0) arr.splice(i, 1); }
+  function handle(el) {
+    if (el.dataset.k) {
+      var k = el.dataset.k;
+      if (el.type === 'checkbox') { d[k] = el.checked; if (k === 'aiNone') $('aiFields').style.display = d.aiNone ? 'none' : ''; }
+      else if (el.dataset.num) d[k] = el.value === '' ? '' : Number(el.value);
+      else d[k] = el.value;
+    } else if (el.dataset.c !== undefined) d.comps[+el.dataset.c][el.dataset.f] = el.value;
+    else if (el.dataset.fc) d.facets[el.dataset.fc] = el.value;
+    else if (el.dataset.mx) d.matrix[el.dataset.mx][+el.dataset.j] = parseInt(el.value, 10) || 0;
+    else if (el.dataset.econ) { toggleList(d.econ, el.dataset.econ, el.checked); el.parentNode.classList.toggle('on', el.checked); }
+    else if (el.dataset.st) { toggleList(d.sourceTypes, el.dataset.st, el.checked); el.parentNode.classList.toggle('on', el.checked); }
+    else if (el.dataset.src) d.src[el.dataset.src] = el.value;
+    else return false;
+    if (el.getAttribute('maxlength') && el.tagName !== 'SELECT') updateCount(el);
+    save(); refresh();
+    return true;
+  }
+  function bind() {
+    document.addEventListener('input', function (e) { if (e.target.type !== 'checkbox') handle(e.target); });
+    document.addEventListener('change', function (e) { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') handle(e.target); });
+    $('presets').addEventListener('click', function (e) {
+      var b = e.target.closest('.preset'); if (!b) return;
+      d.preset = b.dataset.p; save();
+      document.querySelectorAll('.preset').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+    $('applyPreset').onclick = function () {
+      var p = CASE.presets.filter(function (x) { return x.id === d.preset; })[0];
+      if (!p) { toast('自訂店型：請直接修改下方金額'); return; }
+      if (!confirm('要用「' + p.name + '」的教學參考值，覆蓋裝潢、設備、租金、人事、其他固定費用、變動成本率與年限嗎？')) return;
+      ['renovation', 'equipment', 'rent', 'staff', 'other', 'rate', 'years'].forEach(function (k) { d[k] = p[k]; });
+      ['renovation', 'equipment', 'rent', 'staff', 'other', 'rate'].forEach(function (k) { d.src[k] = '教學假設'; });
+      fillForm(); saveNow(); refresh(); toast('已帶入參考值（步驟 3、5、6），記得至少調整一項');
+    };
+    $('stepNav').addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+    $('prev').onclick = function () { go(d.step - 1); };
+    $('next').onclick = function () { if (d.step === 8) openReport(); else go(d.step + 1); };
+    $('openReport').onclick = openReport;
+    $('closeReport').onclick = closeReport;
+    $('printReport').onclick = function () { saveNow(); window.print(); };
+    $('backup').onclick = backup;
+    $('importBtn').onclick = function () { $('importFile').click(); };
+    $('importFile').onchange = importFile;
+    $('reset').onclick = function () {
+      if (!confirm('確定清除這台裝置上的所有工作台資料？建議先下載備份。')) return;
+      try { localStorage.removeItem(KEY); localStorage.removeItem(V3_KEY); OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      d = defaults(); fillForm(); go(0); refresh(); $('saved').textContent = '已清除'; toast('已清除，重新開始');
+    };
+    $('checklist').addEventListener('click', function (e) { var a = e.target.closest('[data-goto]'); if (a) go(+a.dataset.goto); });
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(8, n)); d.step = n; save();
+    document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
+    $('prev').disabled = n === 0; $('prev').style.visibility = n === 0 ? 'hidden' : 'visible';
+    $('next').textContent = n === 8 ? '產生報告' : '下一步 →';
+    $('pos').textContent = '第 ' + n + ' / 8 步｜' + STEP_NAMES[n].replace(/^\d+ /, '');
+    refresh();
+    var on = document.querySelector('#stepNav [data-go="' + n + '"]');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- 計算與顯示 ----------
+  function F() { return calcFinance(d); }
+  function metric(k, v, x, cls) { return '<div class="metric ' + (cls || '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span>' + (x ? '<span class="x">' + x + '</span>' : '') + '</div>'; }
+  function pb(v) { return v === null ? '無法回收' : v.toFixed(1) + ' 個月'; }
+  function pct(v) { return v === null ? '—' : v.toFixed(1) + '%'; }
+  function mtot(x) { var r = d.matrix[x]; return r.every(function (n) { return n > 0; }) ? r.reduce(function (a, b) { return a + b; }, 0) : null; }
+  function refresh() {
+    var f = F();
+    var unitVar = f.price * f.rate, unitMargin = f.price * (1 - f.rate);
+    $('res3').innerHTML = metric('每份變動成本', f.price ? money(unitVar) : '—', '售價 × 變動成本率') + metric('每份邊際貢獻', f.price ? money(unitMargin) : '—', '售價 − 每份變動成本：拿去付固定成本的錢', 'hl') + metric('資料性質', esc(d.src.price) + '／' + esc(d.src.rate), '售價／成本率');
+    IDEAS.forEach(function (x) { var t = mtot(x[0]); $('mx' + x[0] + 'tot').textContent = t === null ? '—' : t; $('mx' + x[0] + 'name').textContent = x[0] + (d[x[1]] ? '｜' + d[x[1]] : (x[0] === 'D' ? '（AI，選填）' : '')); });
+    $('res5').innerHTML = metric('初期投資總額', money(f.initial), '裝潢＋設備', 'hl') + metric('每月折舊', money(f.dep), '÷（' + f.years + ' 年 × 12）') + metric('資料性質', esc(d.src.renovation) + '／' + esc(d.src.equipment), '裝潢／設備');
+    var noIn = !(f.price > 0 && f.qty > 0);
+    $('res6').innerHTML = (noIn ? '<div class="alert" style="grid-column:1/-1">請先在步驟 3 填售價、在本頁填月銷量，才會算出營收。</div>' : '') +
+      metric('月營收', money(f.revenue), num(f.qty) + ' 份 × ' + num(f.price) + ' 元') + metric('月變動成本', money(f.variable), '月營收 × ' + Math.round(f.rate * 1000) / 10 + '%（步驟 3）') +
+      metric('月固定成本', money(f.fixed), '含折舊 ' + num(f.dep)) + metric('月營業盈餘（會計）', money(f.profit), '營收 − 變動 − 固定', f.profit < 0 ? 'neg' : 'hl') +
+      metric('每份邊際貢獻', money(unitMargin), '售價 − 每份變動成本') + metric('損益兩平月銷量', f.breakEvenQty === null ? '—' : num(f.breakEvenQty) + ' 份', '至少要賣這麼多才不虧');
+    $('formula6').innerHTML = '公式：月營收＝月銷量 × 售價；月變動成本＝月營收 × 變動成本率；月固定成本＝租金＋固定人事＋其他固定＋月折舊；月營業盈餘＝月營收 − 月變動成本 − 月固定成本。<br>設備與裝潢已列為初期投資，每月只以「折舊」分攤，不再重複列入購置金額。';
+    $('res7').innerHTML = metric('⑤ 損益兩平月營業額', money(f.breakEven), '固定成本 ÷（1 − 變動成本率）', 'hl') + metric('⑤ 損益兩平月銷量', f.breakEvenQty === null ? '—' : num(f.breakEvenQty) + ' 份', '固定成本 ÷ 每份邊際貢獻') +
+      metric('安全邊際', f.safety === null ? '—' : pct(f.safety), '銷量可以掉多少還不虧', f.safety !== null && f.safety < 0 ? 'neg' : '') +
+      metric('月營運現金流（簡化）', money(f.cashFlow), '營業盈餘＋折舊', f.cashFlow <= 0 ? 'neg' : '') + metric('⑥ 簡化投資回收期', pb(f.payback), '初期投資 ÷ 月營運現金流', f.payback === null ? 'neg' : 'hl') +
+      metric('⑥ 簡化年度 ROI', pct(f.roi), '月營業盈餘 × 12 ÷ 初期投資', f.roi !== null && f.roi < 0 ? 'neg' : 'hl');
+    $('res7low').innerHTML = metric('月銷量', num(f.lowQty) + ' 份', '原 ' + num(f.qty) + ' 份 × 70%') + metric('月營業盈餘', money(f.lowProfit), '', f.lowProfit < 0 ? 'neg' : '') +
+      metric('回收期／ROI', pb(f.lowPayback) + '／' + pct(f.lowRoi), '', f.lowPayback === null ? 'neg' : '');
+    $('formula7').innerHTML = '<b>簡化公式與限制：</b>' + esc(CASE.limits);
+    var c = checks(), done = {};
+    $('checklist').innerHTML = c.map(function (x) { if (!done[x.s]) done[x.s] = { all: 0, ok: 0 }; done[x.s].all++; if (x.ok) done[x.s].ok++; return '<li class="' + (x.ok ? 'ok' : '') + '">' + (x.ok ? esc(x.t) : '<a data-goto="' + x.s + '">' + esc(x.t) + '（步驟 ' + x.s + '）</a>') + '</li>'; }).join('');
+    document.querySelectorAll('#stepNav [data-go]').forEach(function (b) { var s = +b.dataset.go; b.classList.toggle('on', s === d.step); b.classList.toggle('done', !!done[s] && done[s].ok === done[s].all); });
+  }
+  function has(k) { return String(d[k] || '').trim().length > 0; }
+  function facetN() { return FACETS.filter(function (f) { return String(d.facets[f[0]] || '').trim(); }).length; }
+  function checks() {
+    var compN = d.comps.filter(function (c) { return c.name.trim() && (c.product.trim() || c.feature.trim()); }).length;
+    var f = F();
+    return [
+      { s: 0, t: '組別與組員', ok: has('team') && has('members') },
+      { s: 1, t: '痛點與至少 3 個問題面向', ok: has('pain') && facetN() >= 3 },
+      { s: 1, t: '餐飲產業趨勢', ok: has('trend') },
+      { s: 2, t: 'POV、主力產品、商圈、特性、需求', ok: has('pov') && has('product') && has('location') && has('areaFeature') && has('customer') },
+      { s: 3, t: '至少 2 家競爭店家＋市場機會', ok: compN >= 2 && has('opportunity') },
+      { s: 3, t: '售價、變動成本率、訂價理由', ok: f.price > 0 && d.rate !== '' && has('priceReason') },
+      { s: 4, t: '三種方案與決策矩陣評分', ok: has('ideaA') && has('ideaB') && has('ideaC') && mtot('A') !== null && mtot('B') !== null && mtot('C') !== null },
+      { s: 4, t: '店型、選擇理由、創新經營方式、整合', ok: has('shop') && has('choice') && has('innovation') && has('discussion') },
+      { s: 5, t: '初期投資與調整理由', ok: f.initial > 0 && has('investmentReason') },
+      { s: 6, t: '月銷量與成本資料', ok: f.qty > 0 && d.rent !== '' && d.staff !== '' && Number(d.years) > 0 },
+      { s: 7, t: '結論與修正方案', ok: has('verdict') && has('decision') && has('revision') },
+      { s: 7, t: '經濟學概念（至少 2 個）與應用例子', ok: d.econ.length >= 2 && has('econApply') },
+      { s: 8, t: '業師回饋、修正與反思', ok: has('feedback') && has('afterFix') && has('reflection') },
+      { s: 8, t: '資料來源（至少 2 種類型）', ok: has('sources') && d.sourceTypes.length >= 2 },
+      { s: 8, t: 'AI 使用紀錄', ok: d.aiNone || (has('aiTool') && (has('aiAdopt') || has('aiReject'))) }
+    ];
+  }
+
+  // ---------- 報告（自動分頁，不裁切） ----------
+  function v(k, fb) { var s = String(d[k] || '').trim(); return s ? esc(s) : '<span class="empty">' + (fb || '（未填）') + '</span>'; }
+  function srcB(k) { return '<span class="badge">' + esc(d.src[k]) + '</span>'; }
+  function blocks() {
+    var f = F(), today = new Date();
+    var date = today.getFullYear() + '/' + (today.getMonth() + 1) + '/' + today.getDate();
+    var title = esc(d.brand || d.shop || '我們的餐飲店');
+    var B = [];
+    B.push('<h1>創業可行性評估報告｜' + title + '</h1><div class="rsub">誰說開店很困難?_創業可行性評估｜輔仁大學餐旅管理學系｜經濟學｜' + date + '</div>' +
+      '<table class="meta"><tr><td>組別</td><td>' + v('team') + '</td></tr><tr><td>組員與分工</td><td>' + v('members') + '</td></tr><tr><td>餐飲店型</td><td>' + v('shop') + '</td></tr><tr><td>主力產品｜售價</td><td>' + v('product') + '｜' + (f.price ? money(f.price) : '<span class="empty">（未填）</span>') + '</td></tr><tr><td>選定商圈</td><td>' + v('location') + '</td></tr><tr><td>結論</td><td><b>' + v('verdict') + '</b></td></tr></table>');
+    B.push('<h2>壹、設計思考：探索與定義</h2><h3>1. 顧客痛點（Discover 探索）</h3><p>' + v('pain') + '</p>' + (has('persona') ? '<p><b>主要顧客：</b>' + v('persona') + '</p>' : ''));
+    var fr = FACETS.filter(function (x) { return String(d.facets[x[0]] || '').trim(); }).map(function (x) { return '<tr><td>' + x[1] + '</td><td>' + esc(d.facets[x[0]]) + '</td></tr>'; }).join('');
+    B.push('<h3>2. 問題面向</h3><table class="kv">' + (fr || '<tr><td colspan="2" class="empty">（未填）</td></tr>') + '</table>');
+    B.push('<h3>3. 問題定義（POV，Define 定義）</h3><p>' + v('pov') + '</p>');
+    var mr = IDEAS.filter(function (x) { return has(x[1]) || x[0] !== 'D'; }).map(function (x) { var r = d.matrix[x[0]], t = mtot(x[0]); return '<tr><td>' + x[0] + (x[0] === 'D' ? '（AI）' : '（同學）') + '</td><td>' + v(x[1]) + '</td>' + r.map(function (n) { return '<td>' + (n || '—') + '</td>'; }).join('') + '<td><b>' + (t === null ? '—' : t) + '</b></td></tr>'; }).join('');
+    B.push('<h2>貳、創業方案發展（Develop 發展）</h2><h3>1. 三種經營方案與決策矩陣（1–5 分）</h3><table class="mt"><tr><th style="width:17mm">方案</th><th>內容</th><th style="width:15mm">需求強度</th><th style="width:15mm">與競品差異</th><th style="width:15mm">執行可行性</th><th style="width:15mm">投資負擔小</th><th style="width:12mm">總分</th></tr>' + mr + '</table>');
+    B.push('<h3>2. 選定方案與理由</h3><p><b>選定店型：</b>' + v('shop') + '</p><p>' + v('choice') + '</p>');
+    B.push('<h3>3. 創新經營方式</h3><p>' + v('innovation') + '</p>');
+    B.push('<h3>4. 不同意見與整合</h3><p>' + v('discussion') + '</p>');
+    B.push('<h2>① 產業與市場分析</h2><table class="kv"><tr><td>產業趨勢</td><td>' + v('trend') + '</td></tr><tr><td>選定商圈</td><td>' + v('location') + '</td></tr><tr><td>商圈特性</td><td>' + v('areaFeature') + '</td></tr><tr><td>顧客需求</td><td>' + v('customer') + '</td></tr></table>');
+    var cRows = d.comps.filter(function (c) { return (c.name + c.product + c.feature + c.source).trim(); }).map(function (c) { return '<tr><td>' + esc(c.name) + '</td><td>' + esc(c.product) + '</td><td>' + esc(c.feature) + '</td><td class="src">' + (esc(c.source) || '<span class="empty">未附來源</span>') + '</td></tr>'; }).join('');
+    B.push('<h3>競爭店家比較</h3><table><tr><th style="width:36mm">競爭店家</th><th style="width:38mm">主力產品｜售價</th><th>特色與弱點</th><th style="width:38mm">資料來源</th></tr>' + (cRows || '<tr><td colspan="4" class="empty">（未填）</td></tr>') +
+      '<tr class="tot"><td>我們：' + title + '</td><td>' + v('product') + '｜' + (f.price ? num(f.price) + ' 元' : '—') + '</td><td colspan="2">' + v('opportunity') + '</td></tr></table>');
+    B.push('<h3>市場切入機會</h3><p>' + v('opportunity') + '</p>');
+    B.push('<h2>② 創業構想與產品訂價</h2><table class="kv"><tr><td>餐飲店型</td><td>' + v('shop') + '</td></tr><tr><td>主力產品</td><td>' + v('product') + '（本報告僅以此一項產品估算）</td></tr><tr><td>售價</td><td>' + (f.price ? money(f.price) : '<span class="empty">（未填）</span>') + srcB('price') + '</td></tr><tr><td>變動成本率</td><td>' + pct(f.rate * 100) + srcB('rate') + '</td></tr><tr><td>每份變動成本</td><td>' + money(f.price * f.rate) + '</td></tr><tr><td>每份邊際貢獻</td><td>' + money(f.price * (1 - f.rate)) + '（售價 − 每份變動成本）</td></tr><tr><td>訂價理由</td><td>' + v('priceReason') + '</td></tr>' + (has('techIdea') ? '<tr><td>科技創新導入</td><td>' + v('techIdea') + '</td></tr>' : '') + '</table>');
+    B.push('<h2>③ 初期投資成本估算</h2><table><tr><th>項目</th><th class="n" style="width:36mm">金額</th><th style="width:28mm">資料性質</th></tr>' +
+      '<tr><td>店面裝潢</td><td class="n">' + money(d.renovation || 0) + '</td><td>' + esc(d.src.renovation) + '</td></tr><tr><td>設備購置</td><td class="n">' + money(d.equipment || 0) + '</td><td>' + esc(d.src.equipment) + '</td></tr>' +
+      '<tr class="tot"><td>初期投資總額</td><td class="n">' + money(f.initial) + '</td><td></td></tr></table>' +
+      (has('invItems') ? '<p><b>主要項目：</b>' + v('invItems') + '</p>' : '') + '<p><b>調整與資料來源：</b>' + v('investmentReason') + '</p>');
+    B.push('<h2>④ 營收與成本分析（每月）</h2><table><tr><th>項目</th><th class="n" style="width:36mm">數值</th><th style="width:26mm">資料性質</th><th>計算方式</th></tr>' +
+      '<tr><td>主力產品月銷量</td><td class="n">' + num(f.qty) + ' 份</td><td>' + esc(d.src.qty) + '</td><td>' + (has('qtyReason') ? v('qtyReason') : '小組推估') + '</td></tr>' +
+      '<tr><td>售價</td><td class="n">' + money(f.price) + '</td><td>' + esc(d.src.price) + '</td><td>見 ②</td></tr>' +
+      '<tr class="tot"><td>月營收</td><td class="n">' + money(f.revenue) + '</td><td></td><td>月銷量 × 售價</td></tr>' +
+      '<tr><td>變動成本率</td><td class="n">' + pct(f.rate * 100) + '</td><td>' + esc(d.src.rate) + '</td><td>教學假設範圍 30%–40%</td></tr>' +
+      '<tr><td>月變動成本</td><td class="n">' + money(f.variable) + '</td><td></td><td>月營收 × 變動成本率</td></tr>' +
+      '<tr><td>租金</td><td class="n">' + money(d.rent || 0) + '</td><td>' + esc(d.src.rent) + '</td><td>每月固定</td></tr>' +
+      '<tr><td>固定人事費</td><td class="n">' + money(d.staff || 0) + '</td><td>' + esc(d.src.staff) + '</td><td>每月固定</td></tr>' +
+      '<tr><td>其他固定費用</td><td class="n">' + money(d.other || 0) + '</td><td>' + esc(d.src.other) + '</td><td>水電基本費、網路等</td></tr>' +
+      '<tr><td>裝潢與設備月折舊</td><td class="n">' + money(f.dep) + '</td><td>計算值</td><td>初期投資 ÷（' + f.years + ' 年 × 12）</td></tr>' +
+      '<tr class="tot"><td>月固定成本</td><td class="n">' + money(f.fixed) + '</td><td></td><td>以上四項合計</td></tr>' +
+      '<tr class="tot"><td>月營業盈餘（會計）</td><td class="n">' + money(f.profit) + '</td><td></td><td>月營收 − 月變動成本 − 月固定成本</td></tr></table>' +
+      (has('fixedReason') ? '<p><b>成本假設說明：</b>' + v('fixedReason') + '</p>' : '') +
+      '<p class="small">說明：裝潢與設備已列入 ③ 初期投資，每月僅以折舊分攤，不重複列計購置金額；變動成本以單一比率估算，未逐項計算食材、包材等明細。</p>');
+    B.push('<h2>⑤ 損益兩平分析</h2><table><tr><th>指標</th><th class="n" style="width:40mm">結果</th><th>公式</th></tr>' +
+      '<tr class="tot"><td>損益兩平月營業額</td><td class="n">' + money(f.breakEven) + '</td><td>月固定成本 ÷（1 − 變動成本率）</td></tr>' +
+      '<tr><td>損益兩平月銷量</td><td class="n">' + (f.breakEvenQty === null ? '—' : num(f.breakEvenQty) + ' 份') + '</td><td>月固定成本 ÷ 每份邊際貢獻（無條件進位）</td></tr>' +
+      '<tr><td>安全邊際</td><td class="n">' + pct(f.safety) + '</td><td>（月營收 − 損益兩平營業額）÷ 月營收</td></tr></table>');
+    B.push('<h2>⑥ 投資回收期間與投資報酬率（教學估算）</h2><table><tr><th>指標</th><th class="n" style="width:34mm">正常情境</th><th class="n" style="width:34mm">月銷量 −30%</th><th>公式</th></tr>' +
+      '<tr><td>月營業盈餘</td><td class="n">' + money(f.profit) + '</td><td class="n">' + money(f.lowProfit) + '</td><td>見 ④</td></tr>' +
+      '<tr><td>月營運現金流</td><td class="n">' + money(f.cashFlow) + '</td><td class="n">' + money(f.lowCash) + '</td><td>月營業盈餘＋月折舊</td></tr>' +
+      '<tr class="tot"><td>簡化投資回收期</td><td class="n">' + pb(f.payback) + '</td><td class="n">' + pb(f.lowPayback) + '</td><td>初期投資 ÷ 月營運現金流</td></tr>' +
+      '<tr class="tot"><td>簡化年度 ROI</td><td class="n">' + pct(f.roi) + '</td><td class="n">' + pct(f.lowRoi) + '</td><td>月營業盈餘 × 12 ÷ 初期投資</td></tr></table>' +
+      '<p class="small"><b>限制：</b>' + esc(CASE.limits) + '</p>');
+    B.push('<h2>參、創業結論與修正</h2><div class="verdict"><b>' + v('verdict', '（未選擇結論）') + '</b><p><b>判斷依據：</b>' + v('decision') + '</p><p><b>修正方案：</b>' + v('revision') + '</p></div>');
+    B.push('<h2>肆、經濟學概念應用</h2><p><b>用到的概念：</b>' + (d.econ.length ? esc(d.econ.join('、')) : '<span class="empty">（未勾選）</span>') + '</p><p><b>應用例子：</b>' + v('econApply') + '</p>');
+    B.push('<h2>伍、業師回饋、修正與反思</h2><table class="kv"><tr><td>業師回饋</td><td>' + v('feedback') + '</td></tr><tr><td>依回饋修正</td><td>' + v('afterFix') + '</td></tr><tr><td>學習反思</td><td>' + v('reflection') + '</td></tr></table>');
+    B.push('<h2>陸、資料來源、教學假設與 AI 使用紀錄</h2><p><b>來源類型：</b>' + (d.sourceTypes.length ? esc(d.sourceTypes.join('、')) : '<span class="empty">（未勾選）</span>') + '</p><p><b>資料來源：</b>' + v('sources') + '</p>' +
+      '<p class="small"><b>教學假設：</b>標示為「教學假設」的數字為課堂簡化參考值，非實際市場報價；「小組估計」為組內推估；「已查證」需附來源。</p>');
+    B.push(d.aiNone ? '<p><b>AI 使用：</b>本組未使用 AI。</p>' : '<table class="kv"><tr><td>AI 工具</td><td>' + v('aiTool') + '</td></tr><tr><td>詢問內容</td><td>' + v('aiAsk') + '</td></tr><tr><td>採用</td><td>' + v('aiAdopt') + '</td></tr><tr><td>未採用與原因</td><td>' + v('aiReject') + '</td></tr></table>');
+    return B;
+  }
+  function paginate(B) {
+    var m = $('measure');
+    m.innerHTML = '<section class="page"><div class="inner" id="mInner" style="height:auto"></div></section>';
+    var pg = m.querySelector('.page'), inner = $('mInner');
+    var cs = getComputedStyle(pg);
+    var avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
+    var pages = [[]], used = 0;
+    B.forEach(function (html) {
+      inner.innerHTML = '<div style="display:flow-root">' + html + '</div>';
+      var h = inner.firstChild.getBoundingClientRect().height;
+      if (used + h > avail && pages[pages.length - 1].length) { pages.push([]); used = 0; }
+      pages[pages.length - 1].push(html); used += h;
+    });
+    m.innerHTML = '';
+    var n = pages.length;
+    return pages.map(function (p, i) {
+      return '<section class="page"><div class="inner">' + p.map(function (h) { return '<div style="display:flow-root">' + h + '</div>'; }).join('') + '</div><div class="pfoot"><span>' + esc(d.team || '（組別未填）') + '｜創業可行性評估報告｜所有未查證數字均為教學假設</span><span>第 ' + (i + 1) + ' / ' + n + ' 頁</span></div></section>';
+    });
+  }
+  function checkOverflow() {
+    var bad = [];
+    document.querySelectorAll('#sheets .page').forEach(function (pg, i) {
+      var inner = pg.querySelector('.inner');
+      var cs = getComputedStyle(pg);
+      var limit = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var over = inner.scrollHeight > limit + 1;
+      pg.classList.toggle('over', over);
+      if (over) bad.push(i + 1);
+    });
+    return bad;
+  }
+  function openReport() {
+    saveNow();
+    $('app').style.display = 'none';
+    $('reportWrap').classList.add('on');
+    $('sheets').style.zoom = '';
+    var pages = paginate(blocks());
+    $('sheets').innerHTML = pages.join('');
+    window.scrollTo(0, 0);
+    var miss = checks().filter(function (x) { return !x.ok; }).map(function (x) { return x.t; });
+    var bad = checkOverflow();
+    var pw = document.querySelector('#sheets .page').offsetWidth;
+    var sc = Math.min(1, (window.innerWidth - 16) / pw);
+    if (sc < 1) $('sheets').style.zoom = sc.toFixed(3);
+    var m = $('reportMsg');
+    if (bad.length) { m.className = 'msg bad'; m.textContent = '第 ' + bad.join('、') + ' 頁內容太長（紅框），請精簡較長的欄位。'; }
+    else if (miss.length) { m.className = 'msg bad'; m.textContent = '尚未完成：' + miss.join('、') + '（紅字為未填欄位）'; }
+    else if (pages.length > 4) { m.className = 'msg'; m.textContent = '已完成！報告共 ' + pages.length + ' 頁（建議約 4 頁，可精簡較長的文字）。按「列印／另存 PDF」，紙張選 A4。'; }
+    else { m.className = 'msg'; m.textContent = '已完成！報告共 ' + pages.length + ' 頁。按「列印／另存 PDF」，紙張選 A4。'; }
+  }
+  function closeReport() { $('reportWrap').classList.remove('on'); $('app').style.display = ''; go(d.step); }
+
+  // ---------- 備份與匯入 ----------
+  function backup() {
+    saveNow();
+    try {
+      var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      var t = new Date(), pad = function (n) { return ('0' + n).slice(-2); };
+      a.download = 'shop-feasibility-backup_' + t.getFullYear() + pad(t.getMonth() + 1) + pad(t.getDate()) + '_' + pad(t.getHours()) + pad(t.getMinutes()) + '.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 3000);
+      toast('已下載備份檔');
+    } catch (e) { toast('此瀏覽器無法下載，請改用 Safari 或 Chrome'); }
+  }
+  function importFile(e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(r.result);
+        var ver = o && typeof o === 'object' ? Number(o.v) : 0;
+        if (!o || typeof o !== 'object' || (ver !== 3 && ver !== 4 && !('team' in o))) throw new Error('格式不符');
+        if (!confirm('匯入會覆蓋這台裝置目前的資料，確定嗎？')) return;
+        d = (ver === 3 || ver === 4) ? sanitize(o) : sanitize(migrateOld(o));
+        fillForm(); saveNow(); go(d.step); toast('匯入成功：' + (d.team || '未命名組別'));
+      } catch (err) { alert('無法匯入：檔案不是本工作台的備份 JSON。'); }
+      e.target.value = '';
+    };
+    r.readAsText(file, 'utf-8');
+  }
+
+  // ---------- 啟動 ----------
+  if (/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) $('inapp').style.display = 'block';
+  buildDynamic(); load(); fillForm(); bind(); go(d.step);
+  window.__ws = { get: function () { return d; }, calc: F, checks: checks };
+})();
+</script>
+</body>
+</html>
